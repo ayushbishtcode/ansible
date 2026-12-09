@@ -1,0 +1,2 @@
+nginx_server_name: "_"
+nginx_message: "Hello from web server 1!"

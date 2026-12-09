@@ -1,0 +1,23 @@
+---
+- name: Install common packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - wget
+      - git
+      - unzip
+    state: present
+    update_cache: true
+  tags:
+    - common
+
+- name: Create deployment user
+  ansible.builtin.user:
+    name: deploy
+    shell: /bin/bash
+    create_home: true
+    state: present
+    
+  tags:
+    - common
+    - users

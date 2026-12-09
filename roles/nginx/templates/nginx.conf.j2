@@ -1,0 +1,12 @@
+
+server {
+    listen {{ nginx_port }};
+    server_name {{ nginx_server_name }};
+
+    default_type text/plain;
+
+    location / {
+        return 200 "{{ nginx_message }}\n";
+    }
+}
+
