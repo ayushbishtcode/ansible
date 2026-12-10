@@ -1,0 +1,8 @@
+---
+- name: Configure infrastructure
+  hosts: all
+  become: true
+
+  roles:
+    - common
+    - nginx

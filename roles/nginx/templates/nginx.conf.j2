@@ -5,8 +5,15 @@ server {
 
     default_type text/plain;
 
+    {% if app_environment == "development" %}
+    add_header X-App-Environment "DEBUG MODE";
+    {% elif app_environment == "production" %}
+    add_header X-App-Environment "PRODUCTION MODE";
+    {% else %}
+    add_header X-App-Environment "STAGING MODE";
+    {% endif %}
+
     location / {
         return 200 "{{ nginx_message }}\n";
     }
 }
-

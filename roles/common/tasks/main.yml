@@ -1,13 +1,14 @@
 ---
 - name: Install common packages
   ansible.builtin.apt:
-    name:
-      - curl
-      - wget
-      - git
-      - unzip
+    name: "{{ item }}"
     state: present
     update_cache: true
+  loop:
+    - curl
+    - wget
+    - git
+    - unzip
   tags:
     - common
 
@@ -17,7 +18,21 @@
     shell: /bin/bash
     create_home: true
     state: present
-    
+
   tags:
     - common
     - users
+
+- name: Install debugging tools on development only
+  ansible.builtin.apt:
+    name: htop
+    state: present
+  when: app_environment == "development"
+  tags:
+    - debugging
+    
+- name: Display database username
+  ansible.builtin.debug:
+    msg: "Database user is {{ db_user }}"
+  tags:
+    - database

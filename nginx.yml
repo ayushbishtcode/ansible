@@ -4,6 +4,9 @@
   hosts: webservers
   become: true
 
+  vars:
+    app_environment: testing
+
   roles:
     - common
     - nginx
