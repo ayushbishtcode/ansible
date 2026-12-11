@@ -76,6 +76,18 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: aws sts get-caller-identity
 
+      - name: Debug Ansible connection
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "Checking dynamic inventory..."
+          ansible-inventory \
+            -i inventory/aws_ec2.yml \
+            --host 65.1.112.190 \
+            --vault-password-file "$RUNNER_TEMP/vault_pass"
+
+          echo "Checking installed SSM connection plugin..."
+          ansible-doc -t connection amazon.aws.aws_ssm
+
         
       - name: Deploy Ansible to Development EC2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
