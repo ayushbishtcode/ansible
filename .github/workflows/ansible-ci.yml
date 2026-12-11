@@ -75,3 +75,15 @@ jobs:
       - name: Verify AWS identity
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: aws sts get-caller-identity
+
+        
+      - name: Deploy Ansible to Development EC2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          ansible-playbook \
+            -i inventory/aws_ec2.yml \
+            site.yml \
+            --limit env_development \
+            --vault-password-file "$RUNNER_TEMP/vault_pass" \
+            -v
+  
