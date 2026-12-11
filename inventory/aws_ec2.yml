@@ -1,0 +1,23 @@
+---
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - ap-south-1
+
+filters:
+  instance-state-name: running
+  "tag:Environment": development
+
+hostnames:
+  - ip-address
+
+compose:
+  ansible_host: public_ip_address
+
+  ansible_user: "'ubuntu'"
+
+  ansible_ssh_private_key_file: "'/Users/ayushbisht/ansible-devops/keys/ansible-key.pem'"
+
+keyed_groups:
+  - key: ec2_tags.Environment
+    prefix: env

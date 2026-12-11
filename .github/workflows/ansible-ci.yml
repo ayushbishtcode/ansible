@@ -1,0 +1,49 @@
+
+name: Ansible CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ansible-validation:
+    name: Validate Ansible Code
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ansible-core ansible-lint boto3 botocore
+          ansible-galaxy collection install amazon.aws
+
+      - name: Run Ansible Lint
+        run: ansible-lint site.yml
+
+      - name: Create Vault password file
+        env:
+          ANSIBLE_VAULT_PASSWORD: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+        run: |
+          printf '%s' "$ANSIBLE_VAULT_PASSWORD" > "$RUNNER_TEMP/vault_pass"
+          chmod 600 "$RUNNER_TEMP/vault_pass"
+
+      - name: Check Ansible syntax
+        run: |
+          ansible-playbook \
+            -i inventory/development.ini \
+            site.yml \
+            --syntax-check \
+            --vault-password-file "$RUNNER_TEMP/vault_pass"
+

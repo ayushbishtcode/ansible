@@ -2,6 +2,16 @@
 app_environment: development
 app_debug: true
 app_port: 5000
+
 nginx_port: 80
 nginx_server_name: "_"
-nginx_message: "Ansible Deployment Successful!"
+nginx_message: "Welcome to Development Server!"
+
+common_packages:
+  - curl
+  - wget
+  - git
+  - unzip
+
+debug_packages:
+  - htop
