@@ -51,3 +51,11 @@ jobs:
             --syntax-check \
             --vault-password-file "$RUNNER_TEMP/vault_pass"
 
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::956552879620:role/GitHub-Ansible-Deploy-Role
+          aws-region: ap-south-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
