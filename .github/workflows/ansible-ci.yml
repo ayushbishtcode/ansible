@@ -52,10 +52,13 @@ jobs:
             --vault-password-file "$RUNNER_TEMP/vault_pass"
 
       - name: Configure AWS credentials
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::956552879620:role/GitHub-Ansible-Deploy-Role
           aws-region: ap-south-1
+          role-session-name: GitHubActions
 
       - name: Verify AWS identity
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: aws sts get-caller-identity
