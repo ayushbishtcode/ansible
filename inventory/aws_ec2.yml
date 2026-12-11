@@ -12,11 +12,11 @@ hostnames:
   - ip-address
 
 compose:
-  ansible_host: public_ip_address
-
-  ansible_user: "'ubuntu'"
-
-  ansible_ssh_private_key_file: "'/Users/ayushbisht/ansible-devops/keys/ansible-key.pem'"
+  ansible_host: instance_id
+  ansible_connection: "'amazon.aws.aws_ssm'"
+  ansible_aws_ssm_region: "'ap-south-1'"
+  ansible_aws_ssm_bucket_name: "'ansible-ssm-transfer-956552879620-ap-south-1'"
+  ansible_python_interpreter: "'/usr/bin/python3'"
 
 keyed_groups:
   - key: ec2_tags.Environment
